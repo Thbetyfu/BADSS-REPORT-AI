@@ -1,0 +1,8 @@
+,Angry,Disgust,Fear,Happy,Sad,Surprise,Neutral
+Angry,0,0,0,1,0,0,6
+Disgust,0,0,0,0,0,0,6
+Fear,0,0,0,1,0,0,5
+Happy,0,0,0,2,0,0,8
+Sad,0,0,0,2,0,0,6
+Surprise,0,0,0,1,0,0,5
+Neutral,0,0,0,1,0,0,6

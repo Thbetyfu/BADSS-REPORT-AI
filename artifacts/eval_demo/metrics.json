@@ -1,0 +1,8 @@
+{
+  "accuracy": 0.13333333333333333,
+  "macro_f1": 0.03361344537815126,
+  "macro_precision": 0.019047619047619046,
+  "macro_recall": 0.14285714285714285,
+  "num_test_samples": 30,
+  "avg_inference_time_ms_per_image": 0.2664700150489807
+}

@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "results": {
+    "macro_f1": false,
+    "accuracy": false,
+    "inference_time": true
+  },
+  "timestamp": "2025-10-17 00:36:14"
+}

@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Prepare FER2013",
+      "type": "shell",
+      "command": "python scripts/prepare_fer2013.py",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Verify FER2013 hash",
+      "type": "shell",
+      "command": "python scripts/verify_hash.py data/raw/fer2013.csv",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

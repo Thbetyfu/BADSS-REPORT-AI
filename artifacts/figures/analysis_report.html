@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FER2013 Distribution Analysis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .chart-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .chart-container img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .summary {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #007bff;
+            margin: 20px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-box {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 FER2013 Dataset Distribution Analysis</h1>
+        
+        <div class="summary">
+            <h3>📈 Dataset Overview</h3>
+            <p><strong>Total Training Samples:</strong> 28,709</p>
+            <p><strong>Classes:</strong> 7 emotion categories</p>
+            <p><strong>Split:</strong> 80% Train / 10% Validation / 10% Test</p>
+            <p><strong>Strategy:</strong> Stratified split with random_state=42</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number">25.1%</div>
+                <div class="stat-label">Happy (Majority)</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">1.5%</div>
+                <div class="stat-label">Disgust (Minority)</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">16.4:1</div>
+                <div class="stat-label">Imbalance Ratio</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">9.36</div>
+                <div class="stat-label">Max Class Weight</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h3>📊 Distribution Visualization</h3>
+            <img src="class_distribution_analysis.png" alt="FER2013 Class Distribution Analysis">
+        </div>
+
+        <div class="summary">
+            <h3>⚖️ Class Imbalance Analysis</h3>
+            <p><strong>Most Common:</strong> Happy emotions (7,191 samples, 25.1%)</p>
+            <p><strong>Least Common:</strong> Disgust emotions (438 samples, 1.5%)</p>
+            <p><strong>Solution:</strong> Class weights implemented to handle imbalance</p>
+            <ul>
+                <li>Disgust: weight = 9.36 (highest priority)</li>
+                <li>Surprise: weight = 1.28</li>
+                <li>Angry: weight = 1.04</li>
+                <li>Fear: weight = 1.00</li>
+                <li>Sad: weight = 0.84</li>
+                <li>Neutral: weight = 0.83</li>
+                <li>Happy: weight = 0.57 (lowest priority)</li>
+            </ul>
+        </div>
+
+        <div class="summary">
+            <h3>🎯 Implications for BADS Project</h3>
+            <p><strong>Domain Gap:</strong> FER2013 uses visible light images, while BADS uses IR cameras</p>
+            <p><strong>Strategy:</strong> Use FER2013 for pre-training, then fine-tune on IR domain</p>
+            <p><strong>Focus:</strong> Pay special attention to minority classes (Disgust, Surprise)</p>
+        </div>
+    </div>
+</body>
+</html>
